@@ -61,10 +61,4 @@ There are some limitations, for example centering elements is more difficult bec
 
 This library is not comparable to `egui` or `IMGUI` since those libraries keep track of widgets across frames and do not support damage tracking.
 
-Accessibility is implemented via a flat per-frame semantic stream and spatial focus tracking with widget IDs or a retained tree.
-
-- Widgets emit semantic nodes each frame (bounds, role, state, depth, and text/hint stored in a linear arena with a text hash).
-- Focus is tracked by a 2D spatial cursor and attached each frame by checking
-  - same bounds + role/text
-  - matching role + text within a 200px radius
-  - nearest focusable node if deleted
+Accessibility is implemented via a flat per-frame semantic stream and spatial focus tracking without widget IDs or a retained tree.
